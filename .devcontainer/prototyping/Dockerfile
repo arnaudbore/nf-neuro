@@ -9,6 +9,7 @@ RUN apt update && apt install -y \
         git \
         openjdk-17-jre \
         python3-venv \
+        ripgrep \
         wget \
     && rm -rf /var/lib/apt/lists/*
 

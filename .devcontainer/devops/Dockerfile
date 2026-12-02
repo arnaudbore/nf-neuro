@@ -19,6 +19,7 @@ RUN apt update && apt install -y \
         pipx \
         shellcheck \
         sudo \
+        ripgrep \
         wget \
     && rm -rf /var/lib/apt/lists/*
 
