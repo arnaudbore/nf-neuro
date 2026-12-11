@@ -23,7 +23,7 @@ input:
           e.g. `[ id:'test', single_end:false ]`
     - image:
         type: file
-        description: Nifti image file to resample to
+        description: Nifti image file to resample
         pattern: "*.{nii,nii.gz}"
         ontologies:
           - edam: http://edamontology.org/format_4001 # NIFTI format
@@ -31,8 +31,43 @@ input:
         type: file
         description: Nifti reference image file
         pattern: "*.{nii,nii.gz}"
+        mandatory: false
         ontologies:
           - edam: http://edamontology.org/format_4001 # NIFTI format
+args:
+  - first_suffix:
+      type: string
+      description: Optional prefix for the output suffix, before "_resampled".
+      default: ""
+  - voxel_size:
+      type: list
+      description: |
+        Target voxel size in millimeters. Supply one value for isotropic voxels
+        or three values for the x, y, and z dimensions. Use instead of volume_size,
+        iso_min, or the reference image.
+  - volume_size:
+      type: list
+      description: |
+        Target volume dimensions. Supply one value for a cubic volume or three
+        values for the x, y, and z dimensions. Use instead of voxel_size, iso_min,
+        or the reference image.
+  - iso_min:
+      type: boolean
+      description: Resample to isotropic voxels using the smallest input voxel dimension.
+      default: false
+  - interp:
+      type: string
+      description: Interpolation mode used during resampling.
+      choices: ["nn", "lin", "quad", "cubic"]
+      default: "lin"
+  - f:
+      type: boolean
+      description: Overwrite existing output files.
+      default: false
+  - enforce_dimensions:
+      type: boolean
+      description: Enforce the reference image dimensions. Requires a reference image.
+      default: false
 output:
   image:
     - - meta:
