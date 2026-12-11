@@ -30,24 +30,24 @@ args:
   - limit_age_range:
       type: boolean
       description: Drop reference subjects outside the moving age range.
-      default: disabled
+      default: false
   - ignore_sex:
       type: boolean
       description: |
         Remove sex variable when estimating the model.
         If all subjects have the same value, it will be automatically applied.
-      default: disabled
+      default: false
   - ignore_handedness:
       type: boolean
       description: |
         Remove handedness variable when estimating the model.
         If all subjects have the same value, it will be automatically applied.
-      default: disabled
+      default: false
   - no_empiral_bayes:
       type: boolean
       description: |
         Ignore the empirical Bayesian estimate
-      default: disabled
+      default: false
   - regul_ref:
       type: integer
       description: |
