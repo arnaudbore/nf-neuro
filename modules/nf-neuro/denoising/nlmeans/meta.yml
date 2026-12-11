@@ -73,7 +73,7 @@ args:
   - save_piesno_mask:
       type: bool
       description: If set with piesno option, it will save the piesno mask.
-  - ncoils:
+  - number_of_coils:
       type: int
       description: Number of coils used for the acquisition
       default: 1
